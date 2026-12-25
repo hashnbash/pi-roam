@@ -1,0 +1,363 @@
+/* The look: Night Owl and its Light Owl by Sarah Drasner (https://github.com/sdras/night-owl-vscode-theme, MIT), a few
+ * colors darker or lighter to read well as text. First values for Pi Roam's own design tokens, then the few parts tokens
+ * can't reach, found by their `data-*` marks: never by class names, which are generated and change between releases.
+ * `light-dark()` follows the person's theme. The tripled `:root` outranks Pi Roam's own rules, whatever order the
+ * stylesheets load in. */
+
+:root:root:root {
+	/* The browser's own controls take the theme's accent, not the system's. */
+	accent-color: var(--semantic-color-background-fill-selected);
+
+	/* Type */
+	--semantic-font-family-ui: Geist, system-ui, sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: "Geist Mono", ui-monospace, monospace;
+
+	/* Shape */
+	--semantic-dimension-radius-small: 0.5rem;
+	--semantic-dimension-radius-medium: 0.75rem;
+	--semantic-dimension-radius-large: 1rem;
+	--semantic-shadow-popup: 0 0.5rem 1.75rem light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.55));
+
+	/* Surfaces: the window's frame, the page on it, and what floats above the page */
+	--owl-frame: light-dark(#f0f0f0, #01111d);
+	--semantic-color-background-canvas: light-dark(#fbfbfb, #011627);
+	--semantic-color-background-surface: light-dark(#ffffff, #0b253a);
+	--semantic-color-background-fill-secondary: light-dark(#f0f0f0, #0e293f);
+	--semantic-color-background-fill-secondary-hover: light-dark(#e0e7ea, #122d42);
+	--semantic-color-background-fill-secondary-active: light-dark(#d3e8f8, #1d3b53);
+	--semantic-color-background-skeleton: var(--semantic-color-background-fill-secondary-hover);
+	--semantic-color-background-backdrop: light-dark(rgb(1 17 29 / 0.2), rgb(1 17 29 / 0.6));
+
+	/* Hover and press, neutral everywhere */
+	--semantic-color-background-fill-ghost-hover: light-dark(rgb(64 63 83 / 0.06), rgb(95 126 151 / 0.16));
+	--semantic-color-background-fill-ghost-active: light-dark(rgb(64 63 83 / 0.11), rgb(95 126 151 / 0.28));
+	--semantic-color-background-fill-ghost-neutral-hover: var(--semantic-color-background-fill-ghost-hover);
+	--semantic-color-background-fill-ghost-neutral-active: var(--semantic-color-background-fill-ghost-active);
+
+	/* Lines */
+	--semantic-color-border-edge: light-dark(rgb(64 63 83 / 0.16), rgb(95 126 151 / 0.35));
+	--semantic-color-border-secondary: light-dark(#d9d9d9, #122d42);
+	--semantic-color-border-primary: light-dark(#7c8b8b, #5f7e97);
+	--semantic-color-border-information: var(--semantic-color-border-edge);
+
+	/* Text */
+	--semantic-color-text-primary: light-dark(#403f53, #d6deeb);
+	--semantic-color-text-secondary: light-dark(#656b80, #89a4bb);
+	--semantic-color-text-information: var(--semantic-color-text-primary);
+	--semantic-color-text-negative: light-dark(#c9302e, #ef5350);
+	--semantic-color-text-positive: light-dark(#08715a, #22da6e);
+	--semantic-color-text-warning: light-dark(#8a6500, #ffcb8b);
+	--semantic-color-text-on-primary-fill: #ffffff;
+	--semantic-color-text-on-secondary-fill: var(--semantic-color-text-primary);
+
+	/* Accent: teal by day, purple and blue by night */
+	--semantic-color-text-link: light-dark(#3f6bc9, #82aaff);
+	--semantic-color-background-fill-primary: light-dark(#1f7f77, #7e57c2);
+	--semantic-color-background-fill-primary-hover: light-dark(#1a6f68, #7249b8);
+	--semantic-color-background-fill-primary-active: light-dark(#165f59, #653fa8);
+	--semantic-color-background-fill-selected: light-dark(#2aa298, #82aaff);
+	--semantic-color-background-fill-selected-hover: light-dark(#24908a, #97b8ff);
+	--semantic-color-background-fill-selected-active: light-dark(#1f7f77, #abc6ff);
+	--semantic-color-background-fill-primary-negative: #c9302e;
+	--semantic-color-background-fill-primary-negative-hover: #b62a28;
+	--semantic-color-background-fill-primary-negative-active: #a22422;
+	--semantic-color-focus-ring: var(--semantic-color-background-fill-selected);
+	--semantic-color-focus-halo: light-dark(rgb(42 162 152 / 0.35), rgb(130 170 255 / 0.4));
+	--semantic-color-icon-information: var(--semantic-color-background-fill-selected);
+
+	/* Status: each a tint of its text's color, for notices, chips and diffs */
+	--semantic-color-background-fill-secondary-negative: color-mix(
+		in oklab,
+		var(--semantic-color-text-negative) 13%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-background-fill-secondary-negative-hover: color-mix(
+		in oklab,
+		var(--semantic-color-text-negative) 20%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-background-fill-secondary-negative-active: color-mix(
+		in oklab,
+		var(--semantic-color-text-negative) 32%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-text-on-secondary-fill-negative: var(--semantic-color-text-negative);
+	--semantic-color-border-negative: var(--semantic-color-text-negative);
+	--semantic-color-background-fill-secondary-positive: color-mix(
+		in oklab,
+		var(--semantic-color-text-positive) 13%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-background-fill-secondary-positive-hover: color-mix(
+		in oklab,
+		var(--semantic-color-text-positive) 20%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-background-fill-secondary-positive-active: color-mix(
+		in oklab,
+		var(--semantic-color-text-positive) 32%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-text-on-secondary-fill-positive: var(--semantic-color-text-positive);
+	--semantic-color-border-positive: var(--semantic-color-text-positive);
+	--semantic-color-background-fill-secondary-warning: color-mix(
+		in oklab,
+		var(--semantic-color-text-warning) 13%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-background-fill-secondary-warning-hover: color-mix(
+		in oklab,
+		var(--semantic-color-text-warning) 20%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-background-fill-secondary-warning-active: color-mix(
+		in oklab,
+		var(--semantic-color-text-warning) 32%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-text-on-secondary-fill-warning: var(--semantic-color-text-warning);
+	--semantic-color-border-warning: var(--semantic-color-text-warning);
+	--semantic-color-background-fill-secondary-information: color-mix(
+		in oklab,
+		var(--semantic-color-text-link) 13%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-background-fill-secondary-information-hover: color-mix(
+		in oklab,
+		var(--semantic-color-text-link) 20%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-background-fill-secondary-information-active: color-mix(
+		in oklab,
+		var(--semantic-color-text-link) 32%,
+		var(--semantic-color-background-canvas)
+	);
+	--semantic-color-text-on-secondary-fill-information: var(--semantic-color-text-link);
+	--semantic-color-background-fill-primary-information: var(--semantic-color-background-fill-primary);
+	--semantic-color-background-fill-primary-information-hover: var(--semantic-color-background-fill-primary-hover);
+	--semantic-color-background-fill-primary-information-active: var(--semantic-color-background-fill-primary-active);
+
+	/* Code */
+	--semantic-color-text-code: var(--semantic-color-text-primary);
+	--semantic-color-text-code-comment: light-dark(#6d7388, #7f9696);
+	--semantic-color-text-code-function: var(--semantic-color-text-link);
+	--semantic-color-text-code-keyword: light-dark(#994cc3, #c792ea);
+	--semantic-color-text-code-number: light-dark(#aa0982, #f78c6c);
+	--semantic-color-text-code-punctuation: light-dark(#0a757b, #7fdbca);
+	--semantic-color-text-code-string: light-dark(#b24a48, #ecc48d);
+	--semantic-color-text-code-type: light-dark(#111111, #ffcb8b);
+	--semantic-color-text-code-variable: var(--semantic-color-text-code);
+
+	/* The frame: the title bar and the sidebar as one, the page a panel set into it */
+
+	[data-title-bar]:not([data-top-bar="row"]),
+	[data-coding-app] {
+		border-color: transparent;
+		background: var(--owl-frame);
+	}
+
+	[data-coding-app] > [data-coding-sidebar] {
+		--semantic-color-background-canvas: var(--owl-frame);
+
+		border: 0;
+		background: var(--owl-frame);
+	}
+
+	[data-coding-app="desktop"] > main {
+		overflow: clip;
+		border: solid var(--semantic-color-border-edge);
+		border-width: 1px 0 0 1px;
+		border-start-start-radius: var(--semantic-dimension-radius-large);
+		background: var(--semantic-color-background-canvas);
+	}
+
+	[data-coding-splitter]:not(:hover, :focus-visible) {
+		background: none;
+	}
+
+	/* The sidebar's list fills its height, for what rests at its foot (sidebar.module.css). */
+	[data-coding-rail-scroll] > [role="presentation"] {
+		display: grid;
+		min-block-size: 100%;
+	}
+
+	/* With the toggle in the title bar (sidebar-toggle.tsx), a collapsed sidebar goes whole. */
+	[data-title-bar]:not([data-top-bar="row"]) ~ main {
+		[data-coding-rail-collapse],
+		[data-coding-sidebar][data-collapsed] {
+			display: none;
+		}
+
+		[data-coding-pi-mark] {
+			margin-inline-end: auto;
+		}
+
+		[data-coding-sidebar][data-collapsed] ~ main {
+			border-inline-start: 0;
+			border-start-start-radius: 0;
+		}
+	}
+
+	[data-coding-rail-foot] {
+		border-block-start: 0;
+	}
+
+	/* The sidebar's icon buttons stay behind its names until pointed at */
+	:is([data-coding-rail-scroll], [data-coding-rail-foot])
+		[data-icon-button]:not(:hover, [data-popup-open], [aria-pressed="true"]) {
+		color: var(--semantic-color-icon-secondary);
+	}
+
+	/* A session's menu says its items' keys (menu-keys.ts); the empty text after the slash keeps them out of the names. */
+
+	:is([data-coding-menu], [data-coding-context-menu]):has(
+			[data-coding-action="pi.coding.pin"],
+			[data-coding-action="pi.coding.unpin"]
+		) {
+		:is([data-coding-action="pi.coding.pin"], [data-coding-action="pi.coding.unpin"]) {
+			--owl-key: "P";
+		}
+
+		[data-coding-action="pi.coding.rename"] {
+			--owl-key: "R";
+		}
+
+		[data-coding-action="pi.coding.archive"] {
+			--owl-key: "A";
+		}
+
+		[data-coding-action="pi.coding.remove"] {
+			--owl-key: "⌫";
+		}
+
+		[data-coding-action]::after {
+			content: var(--owl-key, none) / "";
+			flex: none;
+			inline-size: var(--semantic-dimension-size-icon);
+			margin-inline-start: 1rem;
+			color: var(--semantic-color-text-secondary);
+			text-align: center;
+			opacity: 0.6;
+		}
+	}
+
+	/* Tabs as pills, as far from the page's edges as its corner's radius is wider than theirs: the curves run parallel. */
+
+	[data-pane-layout] > * {
+		--tab-height: 2.75rem;
+	}
+
+	[data-pane-tabs] {
+		background: none;
+	}
+
+	[data-pane-tabs]::after,
+	[data-pane-tab]::before {
+		display: none;
+	}
+
+	[data-pane-tab] {
+		block-size: 1.75rem;
+		min-inline-size: 0;
+		margin-block: calc((var(--tab-height) - 1.75rem) / 2);
+		margin-inline-start: 0.25rem;
+		border-radius: var(--semantic-dimension-radius-small);
+	}
+
+	[data-pane-tab]:first-child {
+		margin-inline-start: calc(var(--semantic-dimension-radius-large) - var(--semantic-dimension-radius-small));
+	}
+
+	[data-pane-tab] > [role="tab"] {
+		padding-inline: 0.75rem;
+	}
+
+	[data-pane-tab][data-active] {
+		background: var(--semantic-color-background-fill-ghost-active);
+	}
+
+	/* The chosen segment of a control stands above its track, in both schemes. */
+	[role="group"][data-orientation] > [aria-pressed="true"] {
+		background: light-dark(
+			var(--semantic-color-background-surface),
+			var(--semantic-color-background-fill-secondary-active)
+		);
+	}
+
+	/* An agent at work, wherever Pi Roam shows it: a turning ring in place of its dots */
+
+	[aria-hidden][data-working] {
+		box-sizing: border-box;
+		scale: 0.875;
+		border: 1.5px solid var(--semantic-color-border-edge);
+		border-block-start-color: var(--semantic-color-background-fill-selected);
+		border-radius: 50%;
+		background: none;
+		animation: pi-roam-owl-spin 1.4s linear infinite;
+	}
+
+	/* The conversation */
+
+	[data-coding-start-composer] h2 {
+		font: 600 1.625rem / 1.3 var(--semantic-font-family-ui);
+		letter-spacing: -0.01em;
+	}
+
+	/* The arrow to the end is for a reader who scrolled up (follow-end.ts). */
+	[data-owl-near-end] ~ * [data-transcript-to-end] {
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	/* Pi Roam outlines a message gone to for as long as it is addressed. */
+	[data-reveal-entry] > * {
+		outline: none;
+	}
+
+	[data-transcript-user] {
+		--semantic-dimension-radius-small: 1.125rem;
+	}
+
+	[data-composer-field] {
+		--composer-radius: 1.25rem;
+
+		background: var(--semantic-color-background-surface);
+		box-shadow: 0 0.25rem 1.25rem rgb(0 0 0 / 0.04);
+	}
+
+	[data-composer-field]:focus-within {
+		border-color: var(--semantic-color-border-primary);
+	}
+
+	[data-composer-field] [role="textbox"] {
+		caret-color: var(--semantic-color-background-fill-selected);
+	}
+
+	/* The placeholder is drawn over the caret: it starts clear of it, or its first letter would hide it. */
+	[data-composer-field] [role="textbox"][data-empty]::before {
+		translate: 3px;
+	}
+
+	[data-composer-send] {
+		border-radius: 50%;
+		background: var(--semantic-color-background-fill-primary);
+		color: var(--semantic-color-text-on-primary-fill);
+	}
+
+	[data-composer-send]:hover:not([data-disabled]) {
+		background: var(--semantic-color-background-fill-primary-hover);
+	}
+}
+
+@keyframes pi-roam-owl-spin {
+	to {
+		rotate: 1turn;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:root:root [aria-hidden][data-working] {
+		animation-duration: 4s;
+	}
+}

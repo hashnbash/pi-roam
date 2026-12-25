@@ -1,0 +1,179 @@
+/* The sidebar's own parts. Its rows are Pi Roam's, which read `--rail-step` for a nested row's indent. */
+
+.sidebar {
+	--rail-step: 1rem;
+
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	min-block-size: 100%;
+	padding-inline: var(--rail-inset);
+}
+
+.sidebar :is(nav, ul) {
+	gap: 1px;
+}
+
+.actions,
+.nested {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+
+/* Buttons and links alike, Search's own among them: one row each, its icon in the rows' icon column. */
+.actions :is(button, a) {
+	justify-content: flex-start;
+	gap: var(--semantic-dimension-space-control-gap-large);
+	min-block-size: var(--semantic-dimension-size-medium);
+	padding-block: 0;
+	padding-inline: var(--rail-row-start) var(--rail-row-end);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	text-decoration: none;
+}
+
+.actions .nested :is(button, a) {
+	padding-inline-start: calc(
+		var(--rail-row-start) +
+		var(--semantic-dimension-size-icon) +
+		var(--semantic-dimension-space-control-gap-large)
+	);
+	color: var(--semantic-color-text-secondary);
+}
+
+.chevron {
+	inline-size: 1rem;
+	margin-inline-start: auto;
+	color: var(--semantic-color-icon-secondary);
+	transition: rotate var(--semantic-transition-movement-disclosure);
+}
+
+[aria-expanded="true"] > .chevron {
+	rotate: 90deg;
+}
+
+.section:empty {
+	display: none;
+}
+
+.heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-block-end: 0.25rem;
+	padding-inline: var(--rail-row-start) var(--rail-row-end);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.heading > h3 {
+	margin: 0;
+	font: inherit;
+}
+
+.controls {
+	display: flex;
+	align-items: center;
+	gap: 0.125rem;
+}
+
+/* A project that couldn't be added says why on a line of its own, below the buttons. */
+.heading > .controls {
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
+/* A project's row: its quiet name, its fold right after it, its controls at the end. */
+.sidebar [data-coding-item-of="place"] > :has(> [data-coding-fold]) {
+	grid-template-columns: fit-content(60%) auto 1fr;
+	column-gap: 0.125rem;
+
+	> :last-child {
+		order: 2;
+	}
+
+	> [data-coding-fold] {
+		order: 1;
+
+		> :first-child {
+			display: none;
+		}
+
+		> :last-child {
+			display: inline-flex;
+		}
+	}
+
+	/* The end's cell: the row menu's button, shown on hover, before the controls instead of over them. */
+	:has(> * > .controls) {
+		display: flex;
+		gap: 0.125rem;
+	}
+
+	:has(> .controls) {
+		overflow: visible;
+		/* biome-ignore lint/complexity/noImportantStyles: Pi Roam hides a row's end on hover, under its menu's button. */
+		opacity: 1 !important;
+
+		+ * {
+			order: -1;
+		}
+	}
+}
+
+/* Sorting shows while its row is pointed at; a touch screen, which can't point, always has it. */
+@media (hover: hover) {
+	.sort:not(:focus-visible, [data-popup-open]) {
+		opacity: 0;
+	}
+
+	.heading:hover .sort,
+	.sidebar [data-coding-item-of="place"] > :has(> [data-coding-fold]):hover .sort {
+		opacity: 1;
+	}
+}
+
+/* A project's sessions start where its name does; only a project in a project steps in. */
+.sidebar [data-coding-item-of="session"] > :has(> a),
+.sidebar [data-coding-empty-note] {
+	padding-inline-start: calc(var(--rail-row-start) + max(0, var(--rail-depth, 0) - 1) * var(--rail-step));
+}
+
+.sidebar [data-coding-item-of="session"] a {
+	color: var(--semantic-color-text-primary);
+}
+
+/* The sessions in no project follow the projects, under a label of their own. */
+.sidebar [data-coding-item-of="place"] + li {
+	margin-block-start: 0.75rem;
+}
+
+/* Archive rests at the sidebar's foot: the boxes around it take the height left, and it stays while the rest scrolls. */
+.sidebar :has([data-coding-archive]) {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+}
+
+.sidebar [data-coding-archive] {
+	position: sticky;
+	inset-block-end: 0;
+	z-index: 2;
+	flex: none;
+	max-block-size: 40vh;
+	margin-block-start: auto;
+	overflow-y: auto;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+	background: var(--semantic-color-background-canvas);
+}
+
+/* Pi Roam's label is the row menu's verb, "Archive": the place says what is in it. */
+.sidebar [data-coding-archive-name] {
+	font-size: 0;
+}
+
+.sidebar [data-coding-archive-name]::after {
+	content: var(--archived) / "";
+	font: var(--semantic-typography-ui-secondary);
+}

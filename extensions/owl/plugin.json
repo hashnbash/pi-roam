@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "hashnbash.pi-roam-owl",
+	"version": "0.1.0",
+	"title": "Pi Roam Owl",
+	"description": "The Night Owl colors for Pi Roam, with a sidebar built around your projects.",
+	"icon": "draw"
+}
